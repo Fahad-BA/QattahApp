@@ -59,8 +59,8 @@
 ### Setup
 
 ```bash
-git clone https://github.com/Fahad-BA/QattahApp.git
-cd QattahApp
+git clone https://github.com/Fahad-BA/qittah-app.git
+cd qittah-app
 npm install
 ```
 
@@ -71,7 +71,7 @@ npm run dev          # Start dev server
 npm run build        # Production build
 npm run preview      # Preview production build
 npm run test         # Run tests
-npm run test:coverage # Test coverage report
+npm run coverage     # Test coverage report
 npm run lint         # ESLint
 npm run typecheck    # TypeScript check
 ```
