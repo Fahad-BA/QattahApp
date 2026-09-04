@@ -5,7 +5,7 @@
 export const ALLOWED_HOSTS = [
   'localhost',
   '127.0.0.1',
-  '192.168.1.9',
+  '192.168.100.4',
   'qattah.fhidan.com',
   'q.fhidan.com',
   '*.fhidan.com',

@@ -113,8 +113,8 @@ export default defineConfig({
       origin: [
         'http://localhost:3000',
         'http://localhost:3001',
-        'http://192.168.1.9:3000',
-        'http://192.168.1.9:3001',
+        'http://192.168.100.4:3000',
+        'http://192.168.100.4:3001',
         'http://qattah.fhidan.com',
         'https://qattah.fhidan.com',
         'http://q.fhidan.com',
@@ -140,7 +140,7 @@ export default defineConfig({
     port: 3000,
     allowedHosts: [
       'localhost',
-      '192.168.1.9',
+      '192.168.100.4',
       'qattah.fhidan.com',
       'q.fhidan.com',
       '*.fhidan.com',
@@ -187,7 +187,7 @@ export default defineConfig({
     'import.meta.env.VITE_ALLOWED_HOSTS': JSON.stringify([
       'localhost',
       '127.0.0.1',
-      '192.168.1.9',
+      '192.168.100.4',
       'qattah.fhidan.com',
       'q.fhidan.com',
       '*.fhidan.com',
