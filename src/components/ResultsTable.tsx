@@ -1,3 +1,4 @@
+
 import { Dish, Person, Assignments, Totals } from '../types';
 import { FiCheckCircle, FiDownload } from 'react-icons/fi';
 import { generateCSVData } from '../utils/calculations';
@@ -40,7 +41,7 @@ export const ResultsTable = ({
     <div className="card">
       <div className="flex flex-wrap items-center justify-between mb-6">
         <div className="flex items-center gap-2">
-          <FiCheckCircle className="text-green-600 text-2xl" />
+          <FiCheckCircle className="text-primary-600 text-2xl" />
           <h2 className="text-xl font-bold">جدول القطّه النهائي</h2>
         </div>
 
@@ -65,7 +66,7 @@ export const ResultsTable = ({
           return (
             <div
               key={person}
-              className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-gray-800 dark:to-gray-800 rounded-xl border border-green-100 dark:border-gray-700 animate-fade-in"
+              className="p-4 bg-gray-50 dark:bg-gray-700/40 rounded-xl border border-gray-200 dark:border-gray-700 animate-fade-in"
             >
               <div className="flex flex-wrap items-center justify-between">
                 <div className="flex-1">
@@ -87,10 +88,10 @@ export const ResultsTable = ({
                 </div>
 
                 <div className="mt-4 sm:mt-0">
-                  <div className="text-2xl font-bold text-green-700 dark:text-green-300">
+                  <div className="text-2xl font-bold text-gray-900 dark:text-white tnum">
                     {totals[person]?.toFixed(2)}⃁
                   </div>
-                  <div className="text-sm text-gray-500 dark:text-gray-400 text-center mt-1">
+                  <div className="text-sm text-gray-500 dark:text-gray-400 text-center mt-1 tnum">
                     {assignedDishes.length > 0
                       ? `${assignedDishes.length} طبق`
                       : 'لا يوجد أطباق'}
@@ -102,14 +103,14 @@ export const ResultsTable = ({
         })}
       </div>
 
-      <div className="mt-8 p-6 bg-gradient-to-r from-primary-600 to-secondary-600 text-white rounded-2xl">
+      <div className="mt-6 p-5 sm:p-6 bg-primary-700 text-white rounded-2xl">
         <div className="flex flex-wrap items-center justify-between">
           <div>
             <div className="text-xl font-bold">المجموع الكلي</div>
             <div className="text-sm opacity-90 mt-1">إجمالي المبلغ المستحق على الجميع</div>
           </div>
           <div className="mt-4 sm:mt-0">
-            <div className="text-4xl font-bold">{grandTotal.toFixed(2)}⃁</div>
+            <div className="text-4xl font-bold tnum">{grandTotal.toFixed(2)}⃁</div>
             <div className="text-sm opacity-90 text-center mt-1">
               {people.length} أشخاص • {dishes.length} أطباق
             </div>

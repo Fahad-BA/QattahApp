@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Dish, NewDish } from '../types';
 import { FiPlus, FiTrash2, FiDollarSign, FiPackage } from 'react-icons/fi';
@@ -45,13 +46,13 @@ export const DishList = ({
     <div className="card">
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-xl font-bold flex items-center gap-2">
-          <FiPackage className="text-secondary-600" />
+          <FiPackage className="text-primary-600" />
           الأطباق ({dishes.length})
         </h2>
         <button
           onClick={onRemoveAllDishes}
           disabled={dishes.length === 0}
-          className="btn-danger text-sm flex items-center gap-2"
+          className="btn-outline-danger text-sm"
           aria-label="حذف جميع الأطباق"
         >
           <FiTrash2 />
@@ -98,7 +99,7 @@ export const DishList = ({
         <button
           onClick={handleAdd}
           disabled={!newDish.name.trim() || !newDish.price}
-          className="btn-secondary w-full flex items-center justify-center gap-2"
+          className="btn-primary w-full"
           aria-label="إضافة طبق"
         >
           <FiPlus />
@@ -112,16 +113,16 @@ export const DishList = ({
             {dishes.map((dish) => (
               <div
                 key={dish.id}
-                className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg animate-slide-up"
+                className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl animate-slide-up"
               >
                 <div className="flex-1">
                   <div className="font-medium text-lg">{dish.name}</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                  <div className="text-sm text-gray-600 dark:text-gray-400 mt-1 tnum">
                     {dish.price}⃁ × {dish.quantity}
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span className="text-xl font-bold text-secondary-700 dark:text-secondary-300">
+                  <span className="text-xl font-bold text-gray-900 dark:text-white tnum">
                     {(dish.price * dish.quantity).toFixed(2)}⃁
                   </span>
                   <button
@@ -136,10 +137,10 @@ export const DishList = ({
             ))}
           </div>
 
-          <div className="mt-6 p-4 bg-primary-50 dark:bg-primary-900/30 rounded-lg">
+          <div className="mt-6 p-4 bg-primary-50 dark:bg-primary-900/30 rounded-xl">
             <div className="flex justify-between items-center">
               <span className="font-medium">المجموع الكلي للأطباق:</span>
-              <span className="text-2xl font-bold text-primary-700 dark:text-primary-300">
+              <span className="text-2xl font-bold text-primary-700 dark:text-primary-300 tnum">
                 {totalDishesCost.toFixed(2)}⃁
               </span>
             </div>

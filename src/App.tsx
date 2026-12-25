@@ -9,7 +9,7 @@ import { HostValidator } from './components/HostValidator';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { calculateTotals } from './utils/calculations';
 import type { Dish, Person, Assignments } from './types';
-import { FiMoon, FiSun, FiRefreshCw } from 'react-icons/fi';
+import { FiRefreshCw } from 'react-icons/fi';
 
 export default function QattahApp() {
   // State with localStorage persistence
@@ -114,13 +114,13 @@ export default function QattahApp() {
   return (
     <ErrorBoundary>
       <HostValidator>
-        <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 transition-colors duration-300">
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
         {/* Header */}
         <header className="sticky top-0 z-10 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
           <div className="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-gradient-to-r from-primary-600 to-secondary-600 rounded-xl flex items-center justify-center shadow-lg">
-                <span className="text-2xl text-white">🍽️</span>
+              <div className="w-11 h-11 bg-primary-600 rounded-xl flex items-center justify-center shrink-0">
+                <span className="text-xl text-white">🍽️</span>
               </div>
               <div>
                 <h1 className="text-2xl font-bold text-gray-800 dark:text-white">
@@ -133,14 +133,10 @@ export default function QattahApp() {
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2">
-                <FiSun className="text-yellow-500" />
-                <DarkModeToggle />
-                <FiMoon className="text-indigo-400" />
-              </div>
+              <DarkModeToggle />
               <button
                 onClick={resetAll}
-                className="btn-danger flex items-center gap-2"
+                className="btn-outline-danger"
                 aria-label="إعادة ضبط الكل"
               >
                 <FiRefreshCw />
@@ -150,10 +146,10 @@ export default function QattahApp() {
           </div>
         </header>
 
-        <main className="max-w-7xl mx-auto px-4 py-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <main className="max-w-7xl mx-auto px-4 py-6 sm:py-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Left column: People & Dishes */}
-            <div className="lg:col-span-2 space-y-8">
+            <div className="lg:col-span-2 space-y-6">
               <PeopleList
                 people={people}
                 onAddPerson={addPerson}
@@ -179,7 +175,7 @@ export default function QattahApp() {
             </div>
 
             {/* Right column: Results & Actions */}
-            <div className="space-y-8">
+            <div className="space-y-6 lg:sticky lg:top-24 self-start">
               <div ref={resultsRef}>
                 <ResultsTable
                   people={people}
@@ -192,28 +188,28 @@ export default function QattahApp() {
 
               {/* Stats & Info */}
               <div className="card">
-                <h3 className="font-bold text-lg mb-4">📊 إحصائيات</h3>
+                <h3 className="font-bold text-lg mb-4">إحصائيات</h3>
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-primary-50 dark:bg-primary-900/30 p-4 rounded-lg">
-                    <div className="text-3xl font-bold text-primary-700 dark:text-primary-300">
+                  <div className="bg-gray-50 dark:bg-gray-700/40 p-4 rounded-xl">
+                    <div className="text-2xl font-bold text-gray-900 dark:text-white tnum">
                       {people.length}
                     </div>
                     <div className="text-sm text-gray-600 dark:text-gray-400">أفراد</div>
                   </div>
-                  <div className="bg-secondary-50 dark:bg-secondary-900/30 p-4 rounded-lg">
-                    <div className="text-3xl font-bold text-secondary-700 dark:text-secondary-300">
+                  <div className="bg-gray-50 dark:bg-gray-700/40 p-4 rounded-xl">
+                    <div className="text-2xl font-bold text-gray-900 dark:text-white tnum">
                       {dishes.length}
                     </div>
                     <div className="text-sm text-gray-600 dark:text-gray-400">أطباق</div>
                   </div>
-                  <div className="bg-green-50 dark:bg-green-900/30 p-4 rounded-lg">
-                    <div className="text-3xl font-bold text-green-700 dark:text-green-300">
+                  <div className="bg-gray-50 dark:bg-gray-700/40 p-4 rounded-xl">
+                    <div className="text-2xl font-bold text-gray-900 dark:text-white tnum">
                       {Object.keys(totals).length}
                     </div>
                     <div className="text-sm text-gray-600 dark:text-gray-400">مشاركين</div>
                   </div>
-                  <div className="bg-purple-50 dark:bg-purple-900/30 p-4 rounded-lg">
-                    <div className="text-3xl font-bold text-purple-700 dark:text-purple-300">
+                  <div className="bg-gray-50 dark:bg-gray-700/40 p-4 rounded-xl">
+                    <div className="text-2xl font-bold text-gray-900 dark:text-white tnum">
                       {Object.values(totals).reduce((sum, t) => sum + t, 0).toFixed(2)}⃁
                     </div>
                     <div className="text-sm text-gray-600 dark:text-gray-400">المجموع</div>
@@ -222,8 +218,8 @@ export default function QattahApp() {
               </div>
 
               {/* Tips */}
-              <div className="card bg-gradient-to-r from-blue-50 to-cyan-50 dark:from-gray-800 dark:to-gray-800">
-                <h3 className="font-bold text-lg mb-2">💡 نصائح سريعة</h3>
+              <div className="card">
+                <h3 className="font-bold text-lg mb-2">نصائح سريعة</h3>
                 <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
                   <li className="flex items-start gap-2">
                     <span className="text-primary-600">•</span>

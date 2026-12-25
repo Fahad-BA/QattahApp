@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import { FiSun, FiMoon } from 'react-icons/fi';
 
@@ -50,7 +51,7 @@ export const DarkModeToggle = () => {
   return (
     <button
       onClick={toggle}
-      className="relative w-14 h-8 rounded-full bg-gray-300 dark:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+      className="relative w-14 h-8 rounded-full bg-gray-300 dark:bg-gray-600 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
       aria-label={isDark ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن'}
     >
       <div

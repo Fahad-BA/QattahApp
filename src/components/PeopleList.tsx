@@ -69,7 +69,7 @@ export const PeopleList = ({
               {onRemovePerson && (
                 <button
                   onClick={() => onRemovePerson(person)}
-                  className="text-xs opacity-70 hover:opacity-100 transition-opacity"
+                  className="text-sm leading-none p-1 opacity-60 hover:opacity-100 transition-opacity"
                   aria-label={`حذف ${person}`}
                 >
                   ✕
@@ -87,7 +87,7 @@ export const PeopleList = ({
       )}
 
       {people.length >= maxPeople && (
-        <div className="mt-4 p-3 bg-yellow-50 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-200 rounded-lg text-sm">
+        <div className="mt-4 p-3 bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-200 rounded-xl border border-amber-200 dark:border-amber-900/50 text-sm">
           وصلت إلى الحد الأقصى للأفراد ({maxPeople}). لا يمكن إضافة المزيد.
         </div>
       )}
