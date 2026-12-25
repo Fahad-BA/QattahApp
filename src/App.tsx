@@ -242,6 +242,7 @@ export default function QattahApp() {
 
         <footer className="mt-12 border-t border-gray-200 dark:border-gray-800 py-6">
           <div className="max-w-7xl mx-auto px-4 text-center text-gray-600 dark:text-gray-400 text-sm">
+            <p className="mb-2"><a href="/install.html" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">تثبيت التطبيق على الشاشة الرئيسية</a></p>
             <p className="mt-2">
               البيانات تُحفظ تلقائياً في متصفحك • يمكنك استخدام التطبيق دون اتصال
             </p>
