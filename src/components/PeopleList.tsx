@@ -44,13 +44,13 @@ export const PeopleList = ({
           onChange={(e) => setNewPerson(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="أدخل اسم الشخص..."
-          className="input-field rounded-l-none"
+          className="input-field rounded-r-none"
           aria-label="اسم الشخص الجديد"
         />
         <button
           onClick={handleAdd}
           disabled={!newPerson.trim() || people.length >= maxPeople}
-          className="btn-primary rounded-r-none flex items-center gap-2"
+          className="btn-primary rounded-l-none flex items-center gap-2"
           aria-label="إضافة شخص"
         >
           <FiUserPlus />
